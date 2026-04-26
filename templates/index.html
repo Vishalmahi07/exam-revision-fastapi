@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Revision Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📚 Exam Revision Assistant</div>
+      <p class="tagline">Upload your PDF notes → Get a revision plan, flashcards &amp; quiz powered by RAG + Ollama</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ── UPLOAD SECTION ────────────────────────────────────────────────── -->
+    <section class="card upload-section">
+      <h2 class="section-title">Step 1 — Upload your PDFs</h2>
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📄</div>
+        <p>Click to select one or more PDFs, or drag and drop here</p>
+        <p class="upload-hint">You can upload multiple PDFs — they are combined into one knowledge base</p>
+        <input type="file" id="pdfInput" accept=".pdf" multiple hidden />
+      </div>
+
+      <!-- Selected file badge + upload button -->
+      <div id="fileInfo" class="file-badge hidden"></div>
+      <button class="btn btn-primary" id="uploadBtn" disabled>
+        Upload &amp; Add to Index
+      </button>
+      <div id="uploadStatus" class="status-msg hidden"></div>
+
+      <!-- Uploaded PDFs list (shown after first upload) -->
+      <div id="pdfListSection" class="pdf-list-section hidden">
+        <div class="pdf-list-header">
+          <span class="pdf-list-title">📂 Indexed PDFs</span>
+          <button class="btn btn-clear" id="clearBtn">🗑 Clear All</button>
+        </div>
+        <ul id="pdfList" class="pdf-list"></ul>
+        <div id="chunkSummary" class="chunk-summary"></div>
+      </div>
+    </section>
+
+    <!-- ── GENERATE SECTION ───────────────────────────────────────────────── -->
+    <section class="card generate-section hidden" id="generateSection">
+      <h2 class="section-title">Step 2 — Generate Study Materials</h2>
+      <div class="generate-grid">
+        <button class="btn btn-generate" id="planBtn">📅 Revision Plan</button>
+        <button class="btn btn-generate" id="flashBtn">🃏 Flashcards</button>
+        <button class="btn btn-generate" id="quizBtn">📝 Quiz</button>
+      </div>
+    </section>
+
+    <!-- ── TABS ───────────────────────────────────────────────────────────── -->
+    <section class="card results-section hidden" id="resultsSection">
+      <div class="tabs">
+        <button class="tab active" data-tab="plan">📅 Revision Plan</button>
+        <button class="tab" data-tab="flashcards">🃏 Flashcards</button>
+        <button class="tab" data-tab="quiz">📝 Quiz</button>
+      </div>
+
+      <!-- Revision Plan Tab -->
+      <div class="tab-content active" id="tab-plan">
+        <div id="planContent" class="placeholder-msg">Click "Revision Plan" to generate your study schedule.</div>
+      </div>
+
+      <!-- Flashcards Tab -->
+      <div class="tab-content" id="tab-flashcards">
+        <div id="flashContent">
+          <div class="placeholder-msg">Click "Flashcards" to generate study cards.</div>
+        </div>
+      </div>
+
+      <!-- Quiz Tab -->
+      <div class="tab-content" id="tab-quiz">
+        <div id="quizContent">
+          <div class="placeholder-msg">Click "Quiz" to generate questions.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── LOADING OVERLAY ────────────────────────────────────────────────── -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Processing...</p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
